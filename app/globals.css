@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --forest: #173324;
+  --pine: #1f4a33;
+  --moss: #4f7a3a;
+  --sprout: #b9d96a;
+  --wheat: #d9a441;
+  --soil: #5a3e2b;
+  --cream: #f4f0e3;
+  --cream-deep: #e9e2cc;
+  --ink: #16211a;
+  --ink-soft: #4a5a4f;
+}
+
+@theme inline {
+  --color-forest: var(--forest);
+  --color-pine: var(--pine);
+  --color-moss: var(--moss);
+  --color-sprout: var(--sprout);
+  --color-wheat: var(--wheat);
+  --color-soil: var(--soil);
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--wheat);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.furrows {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 22px,
+    rgba(23, 51, 36, 0.06) 22px 24px
+  );
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+.sway {
+  transform-origin: bottom center;
+  animation: sway 5s ease-in-out infinite;
+}
+.sway-slow {
+  transform-origin: bottom center;
+  animation: sway 7s ease-in-out infinite;
+  animation-delay: -2s;
+}
